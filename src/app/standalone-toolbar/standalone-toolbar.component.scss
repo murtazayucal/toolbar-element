@@ -1,0 +1,292 @@
+/* Impeccable Design Standards Applied */
+
+// Base Variables using OKLCH
+// Avoiding pure black/white, using tinted hues for cohesion.
+$bg-primary: oklch(20% 0.01 250); // Deep tinted blue/gray instead of pure #121212
+$bg-secondary: oklch(25% 0.01 250); // Slightly lighter
+$bg-hover: oklch(30% 0.015 250);
+
+$text-primary: oklch(95% 0.005 250); // Off-white
+$text-secondary: oklch(75% 0.01 250); // Muted text
+$text-muted: oklch(60% 0.01 250);
+
+$accent-primary: oklch(65% 0.2 340); // Vibrant pinkish-red accent
+$accent-bg: oklch(30% 0.05 340); // Subtle tinted background for the accent icon
+
+// Exponential Easing for natural motion
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+.da-primary-toolbar {
+    background-color: $bg-primary;
+    color: $text-primary;
+    height: clamp(60px, 8vh, 72px); // Fluid height
+    display: flex;
+    align-items: center;
+    padding: 0 clamp(16px, 3vw, 32px); // Fluid padding
+
+    // Replacing generic material shadow with a sharper, more intentional border/subtle glow
+    border-bottom: 1px solid oklch(25% 0.01 250);
+    box-shadow: 0 4px 24px -8px oklch(10% 0.02 250 / 0.5);
+    font-family: 'Roboto', system-ui, sans-serif; // Assuming display font if available, fallback to Roboto
+}
+
+.menu-btn {
+    color: $text-primary;
+    margin-right: clamp(12px, 2vw, 24px);
+    background-color: $accent-bg;
+    border-radius: 12px; // slightly softer than 8px, but not full pill
+    width: 44px;
+    height: 44px;
+    transition: transform 0.4s $ease-out-expo, background-color 0.3s $ease-out-quart;
+
+    &:hover {
+        background-color: color-mix(in oklch, $accent-bg 80%, white);
+        transform: scale(1.05);
+    }
+
+    &:active {
+        transform: scale(0.95);
+    }
+
+    mat-icon {
+        color: $accent-primary;
+    }
+}
+
+// Typography & Hierarchy
+.breadcrumb-group {
+    display: flex;
+    align-items: center;
+    font-size: clamp(13px, 1vw + 10px, 15px);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+.meydan-group {
+    background-color: $bg-secondary;
+    padding: 6px 16px 6px 6px;
+    border-radius: 24px; // Pill shape for distinct element
+    margin-right: 12px;
+    transition: background-color 0.3s $ease-out-quart;
+
+    &:hover {
+        background-color: $bg-hover;
+    }
+
+    .meydan-icon {
+        width: 34px;
+        height: 34px;
+        line-height: 34px;
+        color: $text-primary;
+        background-color: $bg-primary;
+        margin-right: 10px;
+        border-radius: 50%;
+        transition: transform 0.4s $ease-out-expo;
+
+        ::ng-deep .mat-icon {
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+            line-height: 18px;
+        }
+    }
+
+    &:hover .meydan-icon {
+        transform: rotate(-10deg) scale(1.05); // Playful purposeful motion
+    }
+
+    .breadcrumb-text {
+        color: $text-primary;
+    }
+}
+
+.divider {
+    color: $text-muted;
+    margin: 0 clamp(6px, 1vw, 12px);
+    font-weight: 300;
+    user-select: none;
+}
+
+.external-group {
+    .breadcrumb-link {
+        color: $text-secondary;
+        text-decoration: none;
+        transition: color 0.3s $ease-out-quart;
+
+        &:hover {
+            color: $text-primary;
+        }
+    }
+}
+
+.spacer {
+    flex: 1 1 auto;
+}
+
+// Interaction & Forms
+.search-container {
+    display: flex;
+    align-items: center;
+    margin-right: clamp(12px, 2vw, 24px);
+
+    .search-btn {
+        color: $text-secondary;
+        transition: color 0.3s $ease-out-quart, transform 0.4s $ease-out-expo;
+
+        &:hover {
+            color: $text-primary;
+            transform: scale(1.1);
+        }
+    }
+
+    .search-input-wrapper {
+        display: flex;
+        align-items: center;
+        background-color: $bg-secondary;
+        border-radius: 24px;
+        padding: 4px 16px;
+        height: 48px;
+        box-sizing: border-box;
+        border: 1px solid transparent;
+        transition: border-color 0.3s $ease-out-quart, box-shadow 0.4s $ease-out-expo;
+
+        &:focus-within {
+            border-color: $accent-primary; // Clear focus state
+            box-shadow: 0 0 0 3px oklch(65% 0.2 340 / 0.15);
+        }
+
+        .search-icon-inside {
+            color: $text-muted;
+            font-size: 20px;
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            color: $text-primary;
+            outline: none;
+            width: clamp(150px, 15vw, 250px);
+            font-size: 15px;
+
+            &::placeholder {
+                color: $text-muted;
+            }
+        }
+
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            line-height: 32px;
+            color: $text-secondary;
+            transition: color 0.2s, transform 0.3s $ease-out-expo;
+
+            &:hover {
+                color: $text-primary;
+                transform: scale(1.1) rotate(90deg);
+            }
+
+            ::ng-deep .mat-icon {
+                font-size: 18px;
+                width: 18px;
+                height: 18px;
+                line-height: 18px;
+            }
+        }
+    }
+}
+
+// Badges & Clusters
+.cluster-container {
+    background-color: $bg-secondary;
+    border: 1px solid oklch(30% 0.01 250);
+    color: $text-primary;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-right: clamp(12px, 2vw, 24px);
+    cursor: pointer;
+    transition: background-color 0.3s $ease-out-quart, transform 0.4s $ease-out-expo;
+
+    &:hover {
+        background-color: $bg-hover;
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(1px);
+    }
+}
+
+// Profile interactions
+.user-menu-btn {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border: none;
+    color: $text-primary;
+    cursor: pointer;
+    padding: 6px 12px 6px 6px;
+    border-radius: 32px;
+    transition: background-color 0.3s $ease-out-quart;
+
+    &:hover {
+        background-color: $bg-secondary;
+    }
+
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        margin-right: 12px;
+        object-fit: cover;
+        box-shadow: 0 2px 8px oklch(10% 0.02 250 / 0.2); // Elevate avatar slightly
+    }
+
+    .user-name {
+        font-size: 15px;
+        font-weight: 500;
+        margin-right: 6px;
+    }
+
+    mat-icon {
+        color: $text-muted;
+        transition: transform 0.3s $ease-out-expo;
+    }
+
+    &[aria-expanded="true"] mat-icon {
+        transform: rotate(180deg);
+    }
+}
+
+::ng-deep .da-dark-menu {
+    background-color: $bg-secondary !important;
+    border: 1px solid oklch(35% 0.01 250);
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px -10px oklch(10% 0.02 250 / 0.5) !important;
+    padding: 8px !important;
+
+    .mat-menu-item {
+        color: $text-primary !important;
+        border-radius: 8px;
+        margin-bottom: 2px;
+        transition: background-color 0.2s;
+
+        mat-icon {
+            color: $text-secondary !important;
+        }
+
+        &:hover {
+            background-color: $bg-hover !important;
+
+            mat-icon {
+                color: $accent-primary !important;
+            }
+        }
+    }
+}

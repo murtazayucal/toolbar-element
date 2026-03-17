@@ -1,0 +1,67 @@
+<mat-toolbar class="da-primary-toolbar">
+    <!-- Menu Toggle Button -->
+    <button mat-icon-button (click)="toggleSidenav()" class="menu-btn">
+        <mat-icon>menu</mat-icon>
+    </button>
+
+    <!-- Meydan Link & Breadcrumb (Internal data) -->
+    <div class="breadcrumb-group meydan-group">
+        <button mat-icon-button matTooltip="Meydan'a Git" (click)="routeToMeydan()" class="meydan-icon">
+            <mat-icon>language</mat-icon>
+        </button>
+        <span class="breadcrumb-text">{{ meydanBreadcrumb }}</span>
+    </div>
+
+    <!-- Divider -->
+    <span class="divider" *ngIf="breadcrumbs && breadcrumbs.length > 0">/</span>
+
+    <!-- External Breadcrumbs (Input data) -->
+    <div class="breadcrumb-group external-group" *ngIf="breadcrumbs && breadcrumbs.length > 0">
+        <ng-container *ngFor="let crumb of breadcrumbs; let last = last">
+            <a [href]="crumb.url" class="breadcrumb-link">{{ crumb.label }}</a>
+            <span class="divider" *ngIf="!last">/</span>
+        </ng-container>
+    </div>
+
+    <!-- Spacer -->
+    <span class="spacer"></span>
+
+    <!-- Search Area -->
+    <div class="search-container" [class.expanded]="displaySearchMode()">
+        <button mat-icon-button (click)="openSearch()" *ngIf="!displaySearchMode()" class="search-btn">
+            <mat-icon>search</mat-icon>
+        </button>
+
+        <div class="search-input-wrapper" *ngIf="displaySearchMode()">
+            <mat-icon class="search-icon-inside">search</mat-icon>
+            <input #searchInput [(ngModel)]="searchText" placeholder="Arama..." (keyup)="searchTextUpdated()"
+                class="search-input" />
+            <button mat-icon-button (click)="closeSearch()" class="close-btn">
+                <mat-icon>close</mat-icon>
+            </button>
+        </div>
+    </div>
+
+    <!-- Project Cluster -->
+    <div class="cluster-container" (click)="openProfile()">
+        <span class="cluster-text">{{ projectCluster }}</span>
+    </div>
+
+    <!-- User Profile Menu -->
+    <button class="user-menu-btn" [matMenuTriggerFor]="menu">
+        <img [src]="user.avatarUrl" alt="User Avatar" class="user-avatar">
+        <span class="user-name">{{ user.username }}</span>
+        <mat-icon>keyboard_arrow_down</mat-icon>
+    </button>
+
+    <mat-menu #menu="matMenu" class="da-dark-menu">
+        <button mat-menu-item (click)="openProfile()">
+            <mat-icon>person</mat-icon>
+            <span>Profil</span>
+        </button>
+        <button mat-menu-item (click)="logout()">
+            <mat-icon>exit_to_app</mat-icon>
+            <span>Çıkış Yap</span>
+        </button>
+    </mat-menu>
+</mat-toolbar>
